@@ -57,10 +57,10 @@ h2{font-size:clamp(28px,5vw,44px);font-weight:900;text-align:center}
 .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
 .tab{background:var(--c);border:1px solid var(--b);color:#fff;font:700 15px Cairo;padding:10px 24px;border-radius:30px;cursor:pointer;transition:.3s}
 .tab.on{background:linear-gradient(135deg,var(--p),var(--k));border-color:transparent}
-.case{display:none;grid-template-columns:1fr 1fr;gap:30px;align-items:center;animation:in .6s}
-.case.on{display:grid}
+.case{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;animation:in .6s}
+.case.on{display:grid}.case>*{min-width:0;max-width:100%}.row{max-width:100%}
 @keyframes in{from{opacity:0;transform:translateY(24px)}}
-@media(max-width:860px){.case{grid-template-columns:1fr}}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
 .case h3{font-size:30px}.case .d{color:#b9b6cc;margin:10px 0 16px}
 .case ul{list-style:none;margin-bottom:16px}.case li{padding:4px 0;color:#d7d4ea}.case li:before{content:"✓";color:var(--y);margin-inline-end:10px;font-weight:900}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips i{font-style:normal;font-size:12px;border:1px solid var(--b);background:var(--c);padding:4px 12px;border-radius:20px;color:#cfcbe6}
