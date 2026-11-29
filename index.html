@@ -3,120 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>X Marketing</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<title>X Marketing | App & E-Store Development</title>
+<meta name="description" content="Android apps, e-stores and admin panels. Custom design, fast delivery.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--p:#8b5cf6;--k:#ec4899;--y:#fbbf24;--bg:#07060d}
-html{scroll-behavior:smooth}
-body{font-family:Cairo,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
-canvas#bg{position:fixed;inset:0;z-index:0}
-section,header,footer{position:relative;z-index:1}
-.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;animation:fl 14s ease-in-out infinite alternate}
-.b1{width:420px;height:420px;background:var(--p);top:-100px;left:-100px}
-.b2{width:380px;height:380px;background:var(--k);bottom:-120px;right:-80px;animation-delay:-6s}
-@keyframes fl{to{transform:translate(80px,60px) scale(1.2)}}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(7,6,13,.6);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
-.logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,var(--y),var(--k),var(--p));-webkit-background-clip:text;color:transparent;background-size:200%;animation:sh 4s linear infinite}
-@keyframes sh{to{background-position:200%}}
-#lang{background:linear-gradient(135deg,var(--p),var(--k));border:0;color:#fff;font:700 14px Cairo;padding:8px 18px;border-radius:30px;cursor:pointer}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px 60px}
-.tag{border:1px solid #ffffff25;padding:6px 16px;border-radius:30px;font-size:13px;color:var(--y);margin-bottom:20px;background:#ffffff08}
-h1{font-size:clamp(34px,9vw,78px);font-weight:900;line-height:1.2}
+:root{--p:#8b5cf6;--k:#ec4899;--y:#fbbf24;--bg:#08070f;--c:#ffffff0a;--b:#ffffff17}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{width:100%;position:relative;font-family:Cairo,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden;line-height:1.7}
+a{color:inherit;text-decoration:none}
+canvas#bg{position:fixed;inset:0;z-index:0;opacity:.7}
+.glow{position:fixed;pointer-events:none;max-width:100vw;width:500px;height:500px;border-radius:50%;filter:blur(110px);opacity:.28;z-index:0;animation:fl 16s ease-in-out infinite alternate}
+.g1{background:var(--p);top:-150px;inset-inline-start:-150px}.g2{background:var(--k);bottom:-180px;inset-inline-end:-120px;animation-delay:-7s}
+@keyframes fl{to{transform:translate(90px,70px) scale(1.2)}}
+section,header,footer,nav{position:relative;z-index:2}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:#08070fcc;backdrop-filter:blur(16px);border-bottom:1px solid var(--b)}
+.logo{font-weight:900;font-size:22px}.logo b{background:linear-gradient(90deg,var(--y),var(--k));-webkit-background-clip:text;color:transparent}
+.links{display:flex;gap:22px;font-size:14px;color:#c9c6dc}.links a:hover{color:#fff}
+@media(max-width:760px){.links{display:none}}
+#lang{background:var(--c);border:1px solid var(--b);color:#fff;font:700 13px Cairo;padding:7px 16px;border-radius:30px;cursor:pointer}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1150px;margin:auto;padding:110px 22px 60px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero .ph{order:-1}}
+.tag{display:inline-block;border:1px solid var(--b);padding:5px 16px;border-radius:30px;font-size:13px;color:var(--y);background:var(--c);margin-bottom:18px}
+h1{font-size:clamp(34px,6.5vw,68px);font-weight:900;line-height:1.15}
 .g{background:linear-gradient(90deg,var(--y),var(--k),var(--p),var(--y));background-size:300%;-webkit-background-clip:text;color:transparent;animation:sh 5s linear infinite}
-.hero p{max-width:560px;color:#b9b6cc;margin:18px 0 28px;font-size:17px;line-height:1.8}
-.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--p),var(--k));color:#fff;text-decoration:none;font-weight:900;padding:15px 34px;border-radius:40px;box-shadow:0 10px 40px #8b5cf666;transition:.3s;animation:pu 2.5s infinite}
-.btn:hover{transform:translateY(-4px) scale(1.04)}
-@keyframes pu{50%{box-shadow:0 10px 60px #ec4899aa}}
-.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}
-.st{background:#ffffff0a;border:1px solid #ffffff15;border-radius:20px;padding:16px 26px;min-width:120px}
-.st b{display:block;font-size:34px;color:var(--y)}
-.st span{font-size:13px;color:#aaa}
-.wrap{padding:80px 18px;max-width:1100px;margin:auto}
-h2{font-size:clamp(28px,6vw,46px);font-weight:900;text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:#9a97b0;margin-bottom:40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:linear-gradient(145deg,#ffffff0d,#ffffff04);border:1px solid #ffffff14;border-radius:24px;padding:26px;transition:.4s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-8px);border-color:var(--k);box-shadow:0 20px 50px #8b5cf630}
-.card .ic{font-size:34px;width:60px;height:60px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,var(--p),var(--k));margin-bottom:14px}
-.card h3{margin-bottom:6px}
-.card p{color:#aaa;font-size:14px;line-height:1.7}
-.work{margin-bottom:60px}
-.work h3{font-size:26px;margin-bottom:4px}
-.work .d{color:#9a97b0;margin-bottom:16px;font-size:14px}
-.row{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 20px;scroll-snap-type:x mandatory}
+@keyframes sh{to{background-position:300%}}
+.hero p{color:#b9b6cc;margin:18px 0 26px;font-size:17px;max-width:520px}
+@media(max-width:860px){.hero p{margin-inline:auto}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}@media(max-width:860px){.btns{justify-content:center}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--p),var(--k));font-weight:900;padding:14px 30px;border-radius:40px;box-shadow:0 10px 40px #8b5cf655;transition:.3s}
+.btn:hover{transform:translateY(-3px)}
+.btn.o{background:var(--c);border:1px solid var(--b);box-shadow:none}
+.ph{position:relative;display:grid;place-items:center}
+.ph img{width:min(300px,70%);border-radius:30px;border:6px solid #1b1830;box-shadow:0 30px 80px #8b5cf655;animation:fy 6s ease-in-out infinite}
+.ph img.s{position:absolute;width:min(190px,42%);inset-inline-start:0;bottom:-20px;animation-delay:-3s;transform:rotate(-8deg)}
+@keyframes fy{50%{transform:translateY(-16px)}}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}@media(max-width:860px){.stats{justify-content:center}}
+.st{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:12px 22px}
+.st b{display:block;font-size:28px;color:var(--y)}.st span{font-size:12px;color:#aaa}
+.mq{overflow:hidden;border-block:1px solid var(--b);padding:16px 0;background:#ffffff05;white-space:nowrap}
+.mq div{display:inline-block;animation:mv 28s linear infinite;color:#9d9ab5;font-weight:700}
+.mq span{margin:0 28px}
+@keyframes mv{to{transform:translateX(-50%)}}
+[dir=rtl] .mq div{animation-name:mv2}@keyframes mv2{to{transform:translateX(50%)}}
+.wrap{padding:90px 20px;max-width:1150px;margin:auto}
+h2{font-size:clamp(28px,5vw,44px);font-weight:900;text-align:center}
+.sub{text-align:center;color:#9a97b0;margin:6px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:linear-gradient(150deg,#ffffff10,#ffffff03);border:1px solid var(--b);border-radius:24px;padding:26px;transition:.4s;position:relative}
+.card:hover{transform:translateY(-8px);border-color:var(--k);box-shadow:0 20px 50px #8b5cf62e}
+.ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--p),var(--k));display:grid;place-items:center;font-size:28px;margin-bottom:14px}
+.card p{color:#aaa;font-size:14px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.tab{background:var(--c);border:1px solid var(--b);color:#fff;font:700 15px Cairo;padding:10px 24px;border-radius:30px;cursor:pointer;transition:.3s}
+.tab.on{background:linear-gradient(135deg,var(--p),var(--k));border-color:transparent}
+.case{display:none;grid-template-columns:1fr 1fr;gap:30px;align-items:center;animation:in .6s}
+.case.on{display:grid}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
+.case h3{font-size:30px}.case .d{color:#b9b6cc;margin:10px 0 16px}
+.case ul{list-style:none;margin-bottom:16px}.case li{padding:4px 0;color:#d7d4ea}.case li:before{content:"✓";color:var(--y);margin-inline-end:10px;font-weight:900}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips i{font-style:normal;font-size:12px;border:1px solid var(--b);background:var(--c);padding:4px 12px;border-radius:20px;color:#cfcbe6}
+.row{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 18px;scroll-snap-type:x mandatory}
 .row::-webkit-scrollbar{height:4px}.row::-webkit-scrollbar-thumb{background:var(--p);border-radius:4px}
-.row img{height:420px;width:auto;border-radius:22px;border:1px solid #ffffff1f;scroll-snap-align:center;transition:.4s;box-shadow:0 20px 50px #0008}
-.row img:hover{transform:scale(1.03) rotate(-1deg)}
-.steps{counter-reset:s}
-.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:10px;inset-inline-end:18px;font-size:60px;font-weight:900;color:#ffffff0e}
-.cta{text-align:center;padding:90px 20px}
-.cta .box{max-width:800px;margin:auto;padding:50px 24px;border-radius:32px;background:linear-gradient(135deg,#8b5cf633,#ec489933);border:1px solid #ffffff20}
-footer{text-align:center;padding:30px;color:#777;font-size:13px}
-.wa{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:30px;text-decoration:none;animation:pu2 2s infinite}
-@keyframes pu2{0%{box-shadow:0 0 0 0 #25d366aa}100%{box-shadow:0 0 0 24px #25d36600}}
-.rv{opacity:0;transform:translateY(40px);transition:1s}
-.rv.on{opacity:1;transform:none}
+.row img{height:360px;border-radius:20px;border:1px solid var(--b);scroll-snap-align:center;box-shadow:0 16px 40px #0008}
+video{height:420px;max-width:100%;border-radius:22px;border:1px solid var(--b);margin-top:6px}
+.steps{counter-reset:s}.steps .card:before{counter-increment:s;content:"0" counter(s);position:absolute;top:8px;inset-inline-end:18px;font-size:54px;font-weight:900;color:#ffffff0f}
+.faq{max-width:760px;margin:auto}
+details{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+details p{color:#aaa;margin-top:8px;font-size:14px}
+.cta .box{max-width:820px;margin:auto;text-align:center;padding:54px 24px;border-radius:32px;background:linear-gradient(135deg,#8b5cf633,#ec489933);border:1px solid var(--b)}
+form{display:grid;gap:12px;max-width:440px;margin:24px auto 0}
+input,textarea,select{width:100%;background:#0006;border:1px solid var(--b);border-radius:14px;color:#fff;padding:13px 16px;font:400 15px Cairo}
+footer{text-align:center;padding:30px;color:#777;font-size:13px;border-top:1px solid var(--b)}
+.wa{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:28px;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 #25d366aa}100%{box-shadow:0 0 0 22px #25d36600}}
+.rv{opacity:0;transform:translateY(40px);transition:1s}.rv.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas><div class="blob b1"></div><div class="blob b2"></div>
-<nav><div class="logo">X Marketing</div><button id="lang">English</button></nav>
+<canvas id="bg"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+<nav><div class="logo"><b>X</b> Marketing</div>
+<div class="links"><a href="#sv" data-ar="الخدمات" data-en="Services">الخدمات</a><a href="#pj" data-ar="المشاريع" data-en="Projects">المشاريع</a><a href="#pc" data-ar="طريقة العمل" data-en="Process">طريقة العمل</a><a href="#fq" data-ar="أسئلة" data-en="FAQ">أسئلة</a><a href="#ct" data-ar="تواصل" data-en="Contact">تواصل</a></div>
+<button id="lang">English</button></nav>
+
 <header class="hero">
-<div class="tag" data-ar="✨ استوديو تطبيقات ومتاجر إلكترونية" data-en="✨ Apps & E-Store Studio">✨ استوديو تطبيقات ومتاجر إلكترونية</div>
-<h1><span data-ar="بنحوّل فكرتك لـ" data-en="We turn your idea into">بنحوّل فكرتك لـ</span><br><span class="g" data-ar="تطبيق احترافي" data-en="a pro app">تطبيق احترافي</span></h1>
-<p data-ar="تطبيقات أندرويد ومتاجر إلكترونية بتصميم عصري ولوحة تحكم كاملة، بأعلى جودة وأنسب سعر." data-en="Android apps and e-stores with modern design and a full admin panel, top quality at the best price.">تطبيقات أندرويد ومتاجر إلكترونية بتصميم عصري ولوحة تحكم كاملة، بأعلى جودة وأنسب سعر.</p>
-<a class="btn" href="https://wa.me/201108895710" target="_blank">💬 <span data-ar="كلمنا على واتساب" data-en="Chat on WhatsApp">كلمنا على واتساب</span></a>
-<div class="stats">
-<div class="st"><b data-n="3">0</b><span data-ar="مشاريع" data-en="Projects">مشاريع</span></div>
-<div class="st"><b data-n="6">0</b><span data-ar="تطبيقات" data-en="Apps">تطبيقات</span></div>
-<div class="st"><b data-n="100" data-s="%">0</b><span data-ar="تصميم مخصص" data-en="Custom design">تصميم مخصص</span></div>
+<div>
+<span class="tag" data-ar="استوديو تطوير تطبيقات ومتاجر" data-en="App & E-Store Development Studio">استوديو تطوير تطبيقات ومتاجر</span>
+<h1><span data-ar="نبني تطبيقات" data-en="We build apps">نبني تطبيقات</span><br><span class="g" data-ar="تبيع وتكبّر مشروعك" data-en="that grow your business">تبيع وتكبّر مشروعك</span></h1>
+<p data-ar="تطبيقات أندرويد ومتاجر إلكترونية بتصميم عصري ولوحة تحكم كاملة، من الفكرة للتسليم." data-en="Android apps and e-stores with modern design and a full admin panel, from idea to delivery.">تطبيقات أندرويد ومتاجر إلكترونية بتصميم عصري ولوحة تحكم كاملة، من الفكرة للتسليم.</p>
+<div class="btns"><a class="btn" href="https://wa.me/201108895710" target="_blank" data-ar="ابدأ مشروعك" data-en="Start your project">ابدأ مشروعك</a><a class="btn o" href="#pj" data-ar="شوف أعمالنا" data-en="View our work">شوف أعمالنا</a></div>
+<div class="stats"><div class="st"><b data-n="3">0</b><span data-ar="مشاريع مكتملة" data-en="Projects delivered">مشاريع مكتملة</span></div><div class="st"><b data-n="6">0</b><span data-ar="تطبيقات (مستخدم + أدمن)" data-en="Apps (user + admin)">تطبيقات (مستخدم + أدمن)</span></div><div class="st"><b data-n="100" data-s="%">0</b><span data-ar="تصميم مخصص" data-en="Custom design">تصميم مخصص</span></div></div>
 </div>
+<div class="ph"><img src="game1.png" alt=""><img class="s" src="Market1.png" alt=""></div>
 </header>
-<section class="wrap" id="s">
-<h2 class="rv" data-ar="خدماتنا" data-en="Services">خدماتنا</h2>
-<p class="sub rv" data-ar="كل اللي محتاجه في مكان واحد" data-en="Everything you need in one place">كل اللي محتاجه في مكان واحد</p>
+
+<div class="mq"><div><span>Firebase</span><span>HTML5</span><span>JavaScript</span><span>Android APK</span><span>Firestore</span><span>AdMob</span><span>GitHub Actions</span><span>RTL / Arabic UI</span><span>Firebase</span><span>HTML5</span><span>JavaScript</span><span>Android APK</span><span>Firestore</span><span>AdMob</span><span>GitHub Actions</span><span>RTL / Arabic UI</span></div></div>
+
+<section class="wrap" id="sv">
+<h2 class="rv" data-ar="خدماتنا" data-en="Our Services">خدماتنا</h2><p class="sub" data-ar="كل اللي مشروعك محتاجه في مكان واحد" data-en="Everything your business needs in one place">كل اللي مشروعك محتاجه في مكان واحد</p>
 <div class="grid">
-<div class="card rv"><div class="ic">📱</div><h3 data-ar="تطبيقات أندرويد" data-en="Android Apps">تطبيقات أندرويد</h3><p data-ar="تطبيق APK جاهز للنشر بتصميم 2030 وحركات سلسة." data-en="Ready-to-publish APK with a futuristic design and smooth motion.">تطبيق APK جاهز للنشر بتصميم 2030 وحركات سلسة.</p></div>
-<div class="card rv"><div class="ic">🛒</div><h3 data-ar="متاجر إلكترونية" data-en="E-Stores">متاجر إلكترونية</h3><p data-ar="متجر كامل بمنتجات وطلبات ودفع عند الاستلام." data-en="Full store with products, orders and cash on delivery.">متجر كامل بمنتجات وطلبات ودفع عند الاستلام.</p></div>
-<div class="card rv"><div class="ic">🎛️</div><h3 data-ar="لوحة تحكم" data-en="Admin Panel">لوحة تحكم</h3><p data-ar="نسخة أدمن لإدارة كل شيء من موبايلك لحظيًا." data-en="An admin app to manage everything live from your phone.">نسخة أدمن لإدارة كل شيء من موبايلك لحظيًا.</p></div>
-<div class="card rv"><div class="ic">📣</div><h3 data-ar="تسويق وإعلانات" data-en="Marketing & Ads">تسويق وإعلانات</h3><p data-ar="تصميم إعلانات وبوستات تبيع لمشروعك." data-en="Ad and post designs that sell your business.">تصميم إعلانات وبوستات تبيع لمشروعك.</p></div>
-</div>
+<div class="card rv"><div class="ic">📱</div><h3 data-ar="تطبيقات أندرويد" data-en="Android Apps">تطبيقات أندرويد</h3><p data-ar="تطبيق APK بتصميم عصري وحركات سلسة وأداء سريع." data-en="APK apps with modern design, smooth motion and fast performance.">تطبيق APK بتصميم عصري وحركات سلسة وأداء سريع.</p></div>
+<div class="card rv"><div class="ic">🛒</div><h3 data-ar="متاجر إلكترونية" data-en="E-Stores">متاجر إلكترونية</h3><p data-ar="منتجات وسلة وطلبات ودفع عند الاستلام." data-en="Products, cart, orders and cash on delivery.">منتجات وسلة وطلبات ودفع عند الاستلام.</p></div>
+<div class="card rv"><div class="ic">🎛️</div><h3 data-ar="لوحة تحكم" data-en="Admin Panel">لوحة تحكم</h3><p data-ar="تدير المنتجات والطلبات والمستخدمين من موبايلك." data-en="Manage products, orders and users from your phone.">تدير المنتجات والطلبات والمستخدمين من موبايلك.</p></div>
+<div class="card rv"><div class="ic">🎨</div><h3 data-ar="تصميم هوية وإعلانات" data-en="Branding & Ads">تصميم هوية وإعلانات</h3><p data-ar="تصاميم إعلانات وبوستات احترافية لمشروعك." data-en="Professional ad and social post designs for your business.">تصاميم إعلانات وبوستات احترافية لمشروعك.</p></div>
+</div></section>
+
+<section class="wrap" id="pj">
+<h2 class="rv" data-ar="مشاريعنا" data-en="Our Projects">مشاريعنا</h2><p class="sub" data-ar="دراسات حالة من شغل حقيقي" data-en="Case studies from real work">دراسات حالة من شغل حقيقي</p>
+<div class="tabs"><button class="tab on" data-t="0">Free Game</button><button class="tab" data-t="1">MARKET PLUS</button><button class="tab" data-t="2">King Pizza</button></div>
+
+<div class="case on"><div><h3 class="g">Free Game</h3><p class="d" data-ar="تطبيق مكافآت عربي: المستخدم يشاهد إعلانات ويلعب ويجمع جواهر يستبدلها بجوائز." data-en="An Arabic rewards app: users watch ads, play and earn gems they redeem for prizes.">تطبيق مكافآت عربي: المستخدم يشاهد إعلانات ويلعب ويجمع جواهر يستبدلها بجوائز.</p>
+<ul><li data-ar="ألعاب واختبارات وأحداث لجمع الجواهر" data-en="Games, quizzes and events to earn gems">ألعاب واختبارات وأحداث لجمع الجواهر</li><li data-ar="متجر لاستبدال الجواهر بجوائز" data-en="A store to redeem gems">متجر لاستبدال الجواهر بجوائز</li><li data-ar="نسخة أدمن: أكواد، طلبات، مستخدمين، وضع صيانة" data-en="Admin app: codes, orders, users, maintenance mode">نسخة أدمن: أكواد، طلبات، مستخدمين، وضع صيانة</li></ul>
+<div class="chips"><i>HTML/JS</i><i>Firebase</i><i>AdMob</i><i>RTL</i></div></div>
+<div><div class="row"><img src="game1.png"><img src="game2.png"><img src="game3.png"><img src="admin1.png"><img src="admin2.png"></div><video src="free.mp4" controls playsinline preload="metadata"></video></div></div>
+
+<div class="case"><div><h3 class="g">MARKET PLUS</h3><p class="d" data-ar="متجر إلكتروني متكامل بنسخة للعميل ونسخة أدمن لإدارة المتجر." data-en="A complete e-store with a customer app and an admin app to run the store.">متجر إلكتروني متكامل بنسخة للعميل ونسخة أدمن لإدارة المتجر.</p>
+<ul><li data-ar="تسجيل مستخدمين وسلة مشتريات" data-en="User accounts and shopping cart">تسجيل مستخدمين وسلة مشتريات</li><li data-ar="إدارة المنتجات والطلبات لحظيًا" data-en="Live product and order management">إدارة المنتجات والطلبات لحظيًا</li></ul>
+<div class="chips"><i>HTML/JS</i><i>Firebase</i><i>Firestore</i></div></div>
+<div><div class="row"><img src="Market1.png"><img src="Market2.png"></div><video src="Market.mp4" controls playsinline preload="metadata"></video></div></div>
+
+<div class="case"><div><h3 class="g">King Pizza</h3><p class="d" data-ar="تطبيق مطعم للطلب أونلاين مع لوحة تحكم للمنيو والطلبات." data-en="A restaurant ordering app with an admin panel for the menu and orders.">تطبيق مطعم للطلب أونلاين مع لوحة تحكم للمنيو والطلبات.</p>
+<ul><li data-ar="منيو وطلب سريع" data-en="Menu and quick ordering">منيو وطلب سريع</li><li data-ar="متابعة الطلبات من الأدمن" data-en="Order tracking from admin">متابعة الطلبات من الأدمن</li></ul>
+<div class="chips"><i>HTML/JS</i><i>Firebase</i></div></div>
+<div><div class="row"><img src="pizza1.png"><img src="pizza2.png"></div></div></div>
 </section>
-<section class="wrap" id="w">
-<h2 class="rv" data-ar="أعمالنا" data-en="Our Work">أعمالنا</h2>
-<p class="sub rv" data-ar="اسحب لتشوف الشاشات" data-en="Swipe to see the screens">اسحب لتشوف الشاشات</p>
-<div class="work rv"><h3 class="g">Free Game</h3><div class="d" data-ar="تطبيق مكافآت: العب واكسب جواهر" data-en="Rewards app: play and earn gems">تطبيق مكافآت: العب واكسب جواهر</div><div class="row"><img src="game1.png"><img src="game2.png"><img src="game3.png"><img src="admin1.png"><img src="admin2.png"></div></div>
-<div class="work rv"><h3 class="g">MARKET PLUS</h3><div class="d" data-ar="متجر إلكتروني مع لوحة تحكم" data-en="E-store with admin panel">متجر إلكتروني مع لوحة تحكم</div><div class="row"><img src="Market1.png"><img src="Market2.png"></div></div>
-<div class="work rv"><h3 class="g">King Pizza</h3><div class="d" data-ar="تطبيق مطعم للطلب أونلاين" data-en="Restaurant ordering app">تطبيق مطعم للطلب أونلاين</div><div class="row"><img src="pizza1.png"><img src="pizza2.png"></div></div>
-</section>
-<section class="wrap"><h2 class="rv" data-ar="شوف الشغل فيديو" data-en="See it in action">شوف الشغل فيديو</h2><p class="sub"></p><div class="row" style="justify-content:center"><video src="free.mp4" controls playsinline preload="metadata" style="height:480px;border-radius:22px;border:1px solid #ffffff1f"></video><video src="Market.mp4" controls playsinline preload="metadata" style="height:480px;border-radius:22px;border:1px solid #ffffff1f"></video></div></section>
-<section class="wrap">
-<h2 class="rv" data-ar="إزاي بنشتغل" data-en="How we work">إزاي بنشتغل</h2><p class="sub"></p>
+
+<section class="wrap" id="pc">
+<h2 class="rv" data-ar="طريقة العمل" data-en="How we work">طريقة العمل</h2><p class="sub"></p>
 <div class="grid steps">
-<div class="card rv"><h3 data-ar="كلمنا" data-en="Contact us">كلمنا</h3><p data-ar="قولنا فكرتك على واتساب." data-en="Tell us your idea on WhatsApp.">قولنا فكرتك على واتساب.</p></div>
-<div class="card rv"><h3 data-ar="نصمم" data-en="We design">نصمم</h3><p data-ar="تصميم مخصص ليك وتوافق عليه." data-en="A custom design you approve.">تصميم مخصص ليك وتوافق عليه.</p></div>
-<div class="card rv"><h3 data-ar="نبرمج" data-en="We build">نبرمج</h3><p data-ar="نبني التطبيق ولوحة التحكم." data-en="We build the app and admin panel.">نبني التطبيق ولوحة التحكم.</p></div>
-<div class="card rv"><h3 data-ar="نسلّم" data-en="We deliver">نسلّم</h3><p data-ar="تستلم الـ APK وتبدأ تبيع." data-en="Get your APK and start selling.">تستلم الـ APK وتبدأ تبيع.</p></div>
-</div>
-</section>
-<section class="cta"><div class="box rv"><h2 data-ar="جاهز تبدأ مشروعك؟" data-en="Ready to start your project?">جاهز تبدأ مشروعك؟</h2><p class="sub" data-ar="اتواصل معانا واعرف السعر المناسب ليك" data-en="Contact us for a price that fits you">اتواصل معانا واعرف السعر المناسب ليك</p><a class="btn" href="https://wa.me/201108895710" target="_blank">💬 01108895710</a></div></section>
-<footer>© X Marketing</footer>
+<div class="card rv"><h3 data-ar="نفهم فكرتك" data-en="We listen">نفهم فكرتك</h3><p data-ar="نتكلم على واتساب ونحدد المطلوب والميزانية." data-en="We chat on WhatsApp and define scope and budget.">نتكلم على واتساب ونحدد المطلوب والميزانية.</p></div>
+<div class="card rv"><h3 data-ar="نصمم" data-en="We design">نصمم</h3><p data-ar="تصميم مخصص توافق عليه قبل البرمجة." data-en="A custom design you approve before coding.">تصميم مخصص توافق عليه قبل البرمجة.</p></div>
+<div class="card rv"><h3 data-ar="نبرمج" data-en="We build">نبرمج</h3><p data-ar="نبني التطبيق ولوحة التحكم ونختبرهم." data-en="We build and test the app and admin panel.">نبني التطبيق ولوحة التحكم ونختبرهم.</p></div>
+<div class="card rv"><h3 data-ar="نسلّم" data-en="We deliver">نسلّم</h3><p data-ar="تستلم الـ APK وتبدأ الشغل ومعاك دعم." data-en="You get the APK and support to get started.">تستلم الـ APK وتبدأ الشغل ومعاك دعم.</p></div>
+</div></section>
+
+<section class="wrap" id="fq">
+<h2 class="rv" data-ar="أسئلة شائعة" data-en="FAQ">أسئلة شائعة</h2><p class="sub"></p>
+<div class="faq">
+<details><summary data-ar="كام بتاخد المدة؟" data-en="How long does it take?">كام بتاخد المدة؟</summary><p data-ar="حسب حجم المشروع، المتجر البسيط في أيام. نحدد المدة معاك قبل البدء." data-en="Depends on scope. A simple store takes days. We agree on a timeline first.">حسب حجم المشروع، المتجر البسيط في أيام. نحدد المدة معاك قبل البدء.</p></details>
+<details><summary data-ar="الأسعار إزاي؟" data-en="How is pricing?">الأسعار إزاي؟</summary><p data-ar="السعر حسب المطلوب. كلمنا واتساب وهنقولك سعر مناسب لميزانيتك." data-en="Pricing depends on scope. Message us on WhatsApp for a quote that fits your budget.">السعر حسب المطلوب. كلمنا واتساب وهنقولك سعر مناسب لميزانيتك.</p></details>
+<details><summary data-ar="هل فيه لوحة تحكم؟" data-en="Is there an admin panel?">هل فيه لوحة تحكم؟</summary><p data-ar="أيوه، كل مشروع بيجي بنسخة أدمن لإدارة كل شيء من الموبايل." data-en="Yes, every project comes with an admin app to manage everything from your phone.">أيوه، كل مشروع بيجي بنسخة أدمن لإدارة كل شيء من الموبايل.</p></details>
+</div></section>
+
+<section class="wrap cta" id="ct"><div class="box rv">
+<h2 data-ar="جاهز نبدأ؟" data-en="Ready to start?">جاهز نبدأ؟</h2><p class="sub" data-ar="ابعتلنا فكرتك وهنرد عليك على واتساب" data-en="Send us your idea and we'll reply on WhatsApp">ابعتلنا فكرتك وهنرد عليك على واتساب</p>
+<form onsubmit="return sendWA(event)"><input id="nm" placeholder="الاسم / Name" required><select id="tp"><option>تطبيق / App</option><option>متجر إلكتروني / E-Store</option><option>تصميم / Design</option></select><textarea id="ms" rows="3" placeholder="فكرتك / Your idea"></textarea><button class="btn" style="justify-content:center;border:0;color:#fff;font-family:Cairo;font-size:16px;cursor:pointer">WhatsApp</button></form>
+</div></section>
+<footer>© X Marketing · 01108895710</footer>
 <a class="wa" href="https://wa.me/201108895710" target="_blank">💬</a>
 <script>
 var L='ar';
-function setL(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
-document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
-document.getElementById('lang').textContent=l=='ar'?'English':'عربي';localStorage.setItem('l',l)}
+function setL(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});document.getElementById('lang').textContent=l=='ar'?'English':'عربي';localStorage.setItem('l',l)}
 document.getElementById('lang').onclick=function(){setL(L=='ar'?'en':'ar')};
 if(localStorage.getItem('l')=='en')setL('en');
-var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');document.querySelectorAll('.case').forEach(function(c,i){c.classList.toggle('on',i==t.dataset.t);if(i!=t.dataset.t){var v=c.querySelector('video');if(v)v.pause()}})}});
+var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 document.querySelectorAll('[data-n]').forEach(function(e){var n=+e.dataset.n,s=e.dataset.s||'',i=0;var t=setInterval(function(){i++;e.textContent=Math.round(n*i/40)+s;if(i>=40)clearInterval(t)},40)});
+function sendWA(ev){ev.preventDefault();var t='X Marketing%0A'+encodeURIComponent(document.getElementById('nm').value)+'%0A'+encodeURIComponent(document.getElementById('tp').value)+'%0A'+encodeURIComponent(document.getElementById('ms').value);window.open('https://wa.me/201108895710?text='+t,'_blank');return false}
 var c=document.getElementById('bg'),x=c.getContext('2d'),P=[];
 function rs(){c.width=innerWidth;c.height=innerHeight}rs();onresize=rs;
-for(var i=0;i<60;i++)P.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.5,vx:Math.random()-.5,vy:Math.random()-.5});
-(function d(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;x.fillStyle='#a78bfa';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,s=dx*dx+dy*dy;if(s<14000){x.strokeStyle='rgba(167,139,250,'+(1-s/14000)*.25+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(d)})();
+for(var i=0;i<55;i++)P.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.5,vx:Math.random()-.5,vy:Math.random()-.5});
+(function d(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;x.fillStyle='#a78bfa';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,s=dx*dx+dy*dy;if(s<14000){x.strokeStyle='rgba(167,139,250,'+(1-s/14000)*.22+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(d)})();
 </script>
-</body>
-</html>
+</body></html>
